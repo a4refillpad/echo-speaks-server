@@ -352,8 +352,8 @@ function initAmazonProxy(_options, callbackCookie, callbackListening) {
     // create the proxy (without context)
     const myProxy = proxy(optionsAlexa);
     if (_options.expressInstance !== undefined) {
-        // Amazon submits the sign-in form to a root-relative endpoint.
-        _options.expressInstance.post('/ax/claim', (req, res) => {
+        // Amazon submits sign-in and verification forms to root-relative endpoints.
+        _options.expressInstance.post(/^\/(?:ax|ap)\//, (req, res) => {
             const target = `${_options.proxyRootPath}/www.${_options.baseAmazonPage}${req.originalUrl}`;
             res.redirect(307, target);
         });
